@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studycards.controller.CardsController">
+
+    <top>
+        <VBox spacing="5" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="5" left="15"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="← Zurück" onAction="#onBack"/>
+                <Label fx:id="setTitleLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="15" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="10" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Karten in diesem Set"/>
+                <ListView fx:id="cardListView" VBox.vgrow="ALWAYS"/>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Löschen" onAction="#onDeleteCard"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" prefWidth="280">
+                <Label fx:id="formTitleLabel" text="Neue Karte" style="-fx-font-weight: bold;"/>
+                <Label text="Frage:"/>
+                <TextArea fx:id="questionField" prefRowCount="3" wrapText="true"/>
+                <Label text="Antwort:"/>
+                <TextArea fx:id="answerField" prefRowCount="3" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button text="Speichern" onAction="#onSaveCard" defaultButton="true"/>
+                    <Button text="Neu / Abbrechen" onAction="#onClearForm"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

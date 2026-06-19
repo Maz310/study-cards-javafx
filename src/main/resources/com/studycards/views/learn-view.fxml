@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studycards.controller.LearnController">
+
+    <top>
+        <VBox spacing="5" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="5" left="15"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="← Zurück" onAction="#onBack"/>
+                <Label fx:id="setTitleLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </HBox>
+            <Label fx:id="progressLabel" style="-fx-text-fill: gray;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" alignment="CENTER" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="20" right="40" bottom="20" left="40"/>
+            </padding>
+//بخش کارت حافظه یا قاب نمایش سوال/جواب
+            <StackPane style="-fx-background-color: #f4f4f4; -fx-background-radius: 10;"
+                       minHeight="200" prefWidth="500">
+                <Label fx:id="cardTextLabel" wrapText="true" textAlignment="CENTER"
+                       style="-fx-font-size: 18px;" maxWidth="460">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </Label>
+            </StackPane>
+
+            <Button fx:id="revealButton" text="Antwort aufdecken" onAction="#onReveal"/>
+
+            <HBox fx:id="ratingBox" spacing="20" alignment="CENTER" visible="false" managed="false">
+                <Button text="❌ Nicht gewusst" onAction="#onNotKnown"
+                        style="-fx-background-color: #b00020; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10px 25px; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+                <Button text="✅ Gewusst" onAction="#onKnown"
+                        style="-fx-background-color: #1b5e20; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10px 25px; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>//
+        </VBox>
+    </center>
+
+</BorderPane>

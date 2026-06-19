@@ -30,7 +30,7 @@
             <padding>
                 <Insets top="20" right="40" bottom="20" left="40"/>
             </padding>
-//بخش کارت حافظه یا قاب نمایش سوال/جواب
+            <!-- بخش کارت حافظه یا قاب نمایش سوال/جواب -->
             <StackPane style="-fx-background-color: #f4f4f4; -fx-background-radius: 10;"
                        minHeight="200" prefWidth="500">
                 <Label fx:id="cardTextLabel" wrapText="true" textAlignment="CENTER"
@@ -49,7 +49,7 @@
 
                 <Button text="✅ Gewusst" onAction="#onKnown"
                         style="-fx-background-color: #1b5e20; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10px 25px; -fx-background-radius: 8; -fx-cursor: hand;"/>
-            </HBox>//
+            </HBox>
         </VBox>
     </center>
 
